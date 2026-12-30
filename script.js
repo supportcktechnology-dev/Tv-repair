@@ -1,7 +1,16 @@
-﻿const serviceForm = document.querySelector("#service-form");
+const serviceForm = document.querySelector("#service-form");
 
 if (serviceForm) {
   const message = document.querySelector("#form-message");
+
+  const issues = new Map([
+    ["picture", "Screen & picture"],
+    ["power", "Power issues"],
+    ["sound", "Sound issues"],
+    ["apps", "Wi-Fi & apps"]
+  ]);
+  const selectedIssue = issues.get(new URLSearchParams(location.search).get("issue"));
+  if (selectedIssue) serviceForm.elements.issue.value = selectedIssue;
 
   const endpoint = serviceForm.dataset.bookingUrl;
   const submit = serviceForm.querySelector(".submit-button");
