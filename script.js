@@ -229,3 +229,22 @@ if (playback) {
 
 
 
+
+const feeBand = document.querySelector(".fee-band");
+if (feeBand) {
+  const track = feeBand.querySelector(".fee-track");
+  const toggle = feeBand.querySelector(".fee-toggle");
+  const original = track.firstElementChild;
+  // Two identical sets keep the loop seamless on wide screens.
+  for (let i = 1; i < 12; i++) {
+    const copy = original.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.append(copy);
+  }
+  toggle.addEventListener("click", () => {
+    const paused = feeBand.classList.toggle("paused");
+    toggle.setAttribute("aria-label", paused ? "Play price banner" : "Pause price banner");
+  });
+  toggle.hidden = false;
+  feeBand.classList.add("ready");
+}

@@ -159,3 +159,43 @@ html{scroll-behavior:smooth}
 }
 .tv-review blockquote.excerpt{-webkit-line-clamp:4}
 .tv-review figcaption{max-width:62cqw;-webkit-line-clamp:1}
+
+.fee-band{display:flex;align-items:center;color:white;background:linear-gradient(110deg,#102f89,#164cce 60%,#103695);padding:7px 12px 7px 0}
+.fee-window{overflow:hidden;flex:1;min-width:0}
+.fee-track{font-weight:600;text-align:center;padding:6px;line-height:1.4}
+.fee-track strong{color:#ffe295;font-size:1.28em;margin-left:4px}
+.fee-toggle{width:44px;height:44px;border-radius:50%;background:linear-gradient(#fff,#dfebff);box-shadow:0 2px #9ab5eb,0 4px 8px #08297b;color:#133da0}
+.fee-toggle:before{content:"";display:block;margin:auto;width:5px;height:15px;border-inline:4px solid}
+.fee-toggle:active{translate:0 2px;box-shadow:none}
+.paused .fee-toggle:before{width:0;height:0;border:8px solid transparent;border-left:13px solid;transform:translateX(5px)}
+@keyframes fee-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:no-preference){
+  .fee-band.ready .fee-track{display:flex;width:max-content;padding:0;animation:fee-scroll 42s linear infinite}
+  .fee-track span{display:flex;align-items:center;white-space:nowrap;padding-left:18px}
+  .fee-track span:after{content:"✦";color:#9dc6ff;margin:0 22px 0 40px}
+  .fee-band.ready.paused .fee-track{animation:none;width:100%;display:block}
+  .fee-band.paused span[aria-hidden],.fee-band.paused span:after{display:none}
+  .fee-band.paused span{display:block;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  .fee-band{padding-inline:10px}
+  .fee-toggle,.fee-track [aria-hidden]{display:none}
+}
+.visit-price{color:#123fad;font-weight:600;margin-bottom:4px}
+.visit-price strong{font-size:1.3em}
+@media(max-width:550px){
+  .fee-track{font-size:14px}
+  .fee-band{padding-right:6px}
+  .fee-track span{padding-left:8px}
+}
+
+
+.service-terms{overflow-wrap:anywhere}
+.terms-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 28px}
+.terms-links a{padding:10px 0;font-weight:600;text-underline-offset:4px}
+.service-terms section{border-top:1px solid #dae1ed;padding:26px 0 12px;scroll-margin-top:10px}
+.service-terms section h2{margin-top:0;line-height:1.25;letter-spacing:-.025em}
+.service-terms ul{padding-left:20px;color:#53617a}
+.service-terms li{margin:12px 0}
+.service-terms li::marker{color:#194fe5}
+.service-terms strong{color:#101c36}
