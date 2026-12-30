@@ -1,3 +1,12 @@
+const bengali = document.documentElement.lang === "bn";
+const languageLink = document.querySelector(".language");
+if (languageLink) {
+  const target = new URL(languageLink.href);
+  const selection = new URLSearchParams(location.search).get("issue");
+  if (selection) target.searchParams.set("issue", selection);
+  if (["#request", "#services", "#repairs"].includes(location.hash)) target.hash = location.hash;
+  languageLink.href = target.href;
+}
 const serviceForm = document.querySelector("#service-form");
 
 if (serviceForm) {
@@ -12,12 +21,24 @@ if (serviceForm) {
   const selectedIssue = issues.get(new URLSearchParams(location.search).get("issue"));
   if (selectedIssue) serviceForm.elements.issue.value = selectedIssue;
 
+  serviceForm.elements.contact.addEventListener("input", event => {
+    const input = event.target;
+    if (/[০-৯]/.test(input.value)) input.value = input.value.replace(/[০-৯]/g, digit => "০১২৩৪৫৬৭৮৯".indexOf(digit));
+  });
+  const clearPreview = () => document.querySelector("#form-message").hidden = true;
+  serviceForm.addEventListener("input", clearPreview);
+  document.querySelectorAll(".issues a").forEach(link => {
+    link.addEventListener("click", () => {
+      serviceForm.elements.issue.value = issues.get(link.dataset.issue);
+      clearPreview();
+    });
+  });
   const endpoint = serviceForm.dataset.bookingUrl;
   const submit = serviceForm.querySelector(".submit-button");
   let lastDetails, requestNumber;
   if (endpoint) {
     document.querySelector("#booking-notice").textContent =
-      "Submitting records your request in CK Technology’s Google Sheet even if you don’t send the WhatsApp message.";
+      (bengali ? "হোয়াটসঅ্যাপ বার্তা না পাঠালেও ফর্ম জমা দিলে আপনার তথ্য আমাদের গুগল শিটে নথিভুক্ত হয়।" : "Submitting records your request in CK Technology’s Google Sheet even if you don’t send the WhatsApp message.");
   }
 
   async function saveBooking(booking) {
@@ -29,9 +50,9 @@ if (serviceForm) {
         keepalive: true, signal: controller.signal, referrerPolicy: "no-referrer"
       });
       if (!response.ok || (await response.json()).ok !== true) throw new Error();
-      return "Request recorded. Tap Send in WhatsApp to message our team.";
+      return (bengali ? "অনুরোধ নথিভুক্ত হয়েছে। হোয়াটসঅ্যাপে বার্তা পাঠান।" : "Request recorded. Tap Send in WhatsApp to message our team.");
     } catch {
-      return "We couldn’t confirm the online record. Please tap Send in WhatsApp or call 74399 18406.";
+      return (bengali ? "অনুরোধ নথিভুক্ত হয়েছে কি না নিশ্চিত করা যায়নি। হোয়াটসঅ্যাপে বার্তা পাঠান বা 74399 18406 নম্বরে ফোন করুন।" : "We couldn’t confirm the online record. Please tap Send in WhatsApp or call 74399 18406.");
     } finally {
       clearTimeout(timeout);
     }
@@ -57,7 +78,16 @@ if (serviceForm) {
       requestNumber = "CK-" + Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
       lastDetails = snapshot;
     }
-    const whatsappText = [
+    const selectedLabel = field => serviceForm.elements[field].selectedOptions[0].textContent;
+    const whatsappText = (bengali ? [
+      `টিভি পরিষেবার অনুরোধ ${requestNumber}`,
+      `নাম: ${details.name}`,
+      `ফোন: ${details.contact}`,
+      `ঠিকানা: ${details.address}`,
+      `সমস্যা: ${selectedLabel("issue")}`,
+      `স্ক্রিনের মাপ: ${selectedLabel("size")}`,
+      `ব্র্যান্ড: ${selectedLabel("brand")}`,
+    ] : [
       `TV service request ${requestNumber}`,
       `Name: ${formData.get("name")}`,
       `Contact: ${formData.get("contact")}`,
@@ -65,11 +95,11 @@ if (serviceForm) {
       `Problem: ${formData.get("issue")}`,
       `TV size: ${formData.get("size")}`,
       `Brand: ${formData.get("brand")}`,
-    ].join("\n");
+    ]).join("\n");
     const id = requestNumber;
     submit.disabled = true;
     message.hidden = false;
-    message.textContent = id + (endpoint ? " · Recording request…" : " · Tap Send in WhatsApp to complete your request.");
+    message.textContent = id + (endpoint ? (bengali ? " · অনুরোধ নথিভুক্ত হচ্ছে…" : " · Recording request…") : (bengali ? " · হোয়াটসঅ্যাপে বার্তা পাঠান।" : " · Tap Send in WhatsApp to complete your request."));
     const result = endpoint ? saveBooking({id, ...details}) : new Promise(resolve => setTimeout(resolve, 1200));
     result.then(status => {
       submit.disabled = false;
@@ -105,14 +135,6 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") toggleMenu(false);
 });
 if (serviceForm) {
-  const clearPreview = () => document.querySelector("#form-message").hidden = true;
-  serviceForm.addEventListener("input", clearPreview);
-  document.querySelectorAll(".issues a").forEach(link => {
-    link.addEventListener("click", () => {
-      serviceForm.elements.issue.value = link.querySelector("strong").textContent.trim();
-      clearPreview();
-    });
-  });
   new IntersectionObserver(([entry]) => {
     document.body.classList.toggle("top", entry.isIntersecting);
   }).observe(document.querySelector(".actions"));
@@ -156,7 +178,7 @@ if (playback) {
   let timer;
   function updatePlayback() {
     clearTimeout(timer);
-    const label = paused ? "Play TV slideshow" : "Pause TV slideshow";
+    const label = bengali ? (paused ? "ছবি চালু করুন" : "ছবি থামান") : paused ? "Play TV slideshow" : "Pause TV slideshow";
     playback.setAttribute("aria-label", label);
     playback.title = label;
     playback.classList.toggle("paused", paused);
@@ -252,8 +274,41 @@ if (feeBand) {
   }
   toggle.addEventListener("click", () => {
     const paused = feeBand.classList.toggle("paused");
-    toggle.setAttribute("aria-label", paused ? "Play price banner" : "Pause price banner");
+    toggle.setAttribute("aria-label", bengali ? (paused ? "ফি ব্যানার চালান" : "ফি ব্যানার থামান") : paused ? "Play price banner" : "Pause price banner");
   });
   toggle.hidden = false;
   feeBand.classList.add("ready");
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const list = document.querySelector("#case-list");
+  if (!list) return;
+  for (const story of window.repairStories || []) {
+    const copy = (bengali && story.bn) || story.en;
+    if (!copy) continue;
+    const article = document.createElement("article");
+    article.lang = copy === story.bn ? "bn" : "en";
+    article.className = "repair-story";
+    const add = (parent, tag, text) => {
+      const item = document.createElement(tag);
+      if (text) item.textContent = text;
+      parent.append(item);
+      return item;
+    };
+    add(article, "h3", copy.title);
+    add(article, "p", copy.description);
+    const photos = add(article, "div");
+    photos.className = "repair-photos";
+    for (const [index, filename] of story.photos.entries()) {
+      const figure = add(photos, "figure");
+      const image = add(figure, "img");
+      image.alt = copy.captions[index];
+      image.loading = "lazy";
+      image.onerror = () => figure.remove();
+      image.src = "repairs/" + encodeURIComponent(filename);
+      add(figure, "figcaption", image.alt);
+    }
+    list.append(article);
+    document.querySelector("#empty-cases").hidden = true;
+  }
+});

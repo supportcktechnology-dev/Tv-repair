@@ -206,3 +206,44 @@ summary:after{
   .area-nav strong{grid-column:1/-1}
   .footer-main .footer-column:nth-child(2),.footer-main .footer-column:nth-child(3){grid-column:auto}
 }
+
+.language{font-size:15px;color:#164acb;border:1px solid #c8d8fa;background:#f5f8ff;font-weight:600;border-radius:24px;padding:8px 14px;white-space:nowrap}
+.hero-hours{font-size:14px;font-weight:600;color:#234477;margin:-8px 0 24px}
+.shop-hours{display:grid;gap:3px;font-size:14px}
+.address-box .shop-hours{color:#243955;margin:18px 0}
+.workshop{background:#f4f7fe;padding:52px 0}
+#empty-cases{max-width:570px}
+#case-list{display:grid;gap:24px}
+.repair-story{background:white;padding:24px;border-radius:20px;box-shadow:0 6px 20px #1235540a}
+.repair-story h3{margin-top:0;font-size:24px}
+.repair-story img{width:100%;max-height:420px;object-fit:contain;background:#eef2fa;border-radius:12px}
+.repair-story figure{margin:0}
+.repair-story figcaption{font-size:14px;padding:8px 0}
+.repair-photos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+html[lang=bn] body,.language[lang=bn]{font-family:"Nirmala UI","Noto Sans Bengali","Vrinda",sans-serif;line-height:1.65}
+:lang(bn):is(h1,h2,h3,.eyebrow,.footer-column strong,.brand-copy small,.tv-review figcaption){letter-spacing:normal;line-height:1.35}
+html[lang=bn] .content-narrow{overflow-wrap:anywhere}
+html[lang=bn] .button{white-space:normal}
+@media(max-width:1100px){
+  .nav-wrap .call span{display:none}
+  .nav-wrap .call{width:42px;height:42px;padding:0;justify-content:center}
+}
+@media(max-width:850px){
+  .language{margin-left:auto}
+  .nav-wrap .call{margin-left:0}
+  .nav-wrap .call b{display:none}
+}
+@media(max-width:440px){
+  .language{font-size:14px;padding:8px}
+  .nav-wrap{gap:6px}
+  .nav-wrap .brand{gap:6px}
+  .nav-wrap .brand-copy strong{font-size:16px}
+  .nav-wrap .brand-copy small{font-size:8px}
+  .nav-wrap .brand-mark{width:34px;height:34px}
+  .nav-wrap .call,.nav-wrap .menu{width:37px;height:37px;flex:none}
+  .hero-hours{font-size:13px}
+  .workshop{padding:32px 0}
+}
+@media(max-width:360px){
+  .nav-wrap .brand-mark{display:none}
+}

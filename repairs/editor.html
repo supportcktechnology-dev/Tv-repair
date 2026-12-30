@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Prepare a repair story | CK Technology</title>
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../design.css">
+<script src="../case-studies.js"></script>
+<style>main{padding:36px 0}label{display:block;margin:18px 0}img{max-width:100%;max-height:210px}input[type=checkbox]{width:auto;display:inline}fieldset{min-width:0;border:1px solid #ccd7e7;border-radius:14px;margin:18px 0}button{margin-bottom:20px}</style></head>
+<body><main class="container content-narrow">
+<h1>Prepare a repair story</h1>
+<p>This editor runs locally. It cannot upload files or change the live website. Use only approved, anonymised photos. Remove customer faces, addresses, serial numbers and location metadata before selecting images.</p>
+<p id="count"></p>
+<form id="story">
+<fieldset><legend>English</legend>
+<label>Title with TV model and locality<input required name="title" maxlength="120"></label>
+<label>Describe the fault, diagnosis, repair and tested result<textarea required rows="5" name="description"></textarea></label></fieldset>
+<fieldset lang="bn"><legend>বাংলা (ঐচ্ছিক)</legend>
+<label>শিরোনাম<input name="titleBn"></label>
+<label>সমস্যা, মেরামত ও ফলাফল<textarea rows="4" name="descriptionBn"></textarea></label></fieldset>
+<label>Select photos from the project’s repairs folder<input type="file" multiple required accept=".jpg,.jpeg,.png,.webp" id="photos"></label>
+<div id="preview"></div>
+<label><input type="checkbox" required> I have permission to publish this job and its photos.</label>
+<button class="button">Download updated case-studies.js</button>
+</form>
+<p id="result" role="status"></p>
+<h2>Publish the story</h2>
+<ol><li>Put the photos in the repairs folder with unique filenames. Keep the images there.</li>
+<li>Replace the project’s top-level case-studies.js with the downloaded file. Reload this editor before preparing another story.</li>
+<li>Preview both homepages and deploy the data file and photos together.</li></ol>
+<script>
+const form = document.querySelector("form");
+const input = document.querySelector("#photos");
+const preview = document.querySelector("#preview");
+const result = document.querySelector("#result");
+document.querySelector("#count").textContent = window.repairStories.length + " existing stories loaded.";
+input.onchange = () => {
+  preview.replaceChildren();
+  for (const file of input.files) {
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    img.onload = () => URL.revokeObjectURL(img.src);
+    preview.append(img);
+    for (const lang of ["en","bn"]) {
+      const label = document.createElement("label");
+      label.textContent = lang === "en" ? "Photo caption" : "ছবির বিবরণ";
+      const field = document.createElement("input");
+      field.name = lang;
+      field.required = lang === "en";
+      label.append(field);
+      preview.append(label);
+    }
+  }
+};
+form.onsubmit = event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const record = {photos: Array.from(input.files, f => f.name)};
+  if (record.photos.some(name => !/\.(png|jpe?g|webp)$/i.test(name)) || new Set(record.photos).size !== record.photos.length) {
+    result.textContent = "Choose JPG, PNG or WebP photos with distinct filenames."; return;
+  }
+  for (const lang of ["en","bn"]) {
+    const suffix = lang === "en" ? "" : "Bn";
+    const title = data.get("title"+suffix).trim();
+    const description = data.get("description"+suffix).trim();
+    const captions = data.getAll(lang).map(t=>t.trim());
+    if (lang === "bn" && !title && !description && !captions.some(Boolean)) continue;
+    if (!title || !description || captions.some(c=>!c)) {
+      result.textContent = "Complete the title, story and captions for each language used.";return;
+    }
+    record[lang] = {title,description,captions};
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(["window.repairStories = "+JSON.stringify([record,...window.repairStories],null,2)+";"],{type:"text/javascript"}));
+  link.download = "case-studies.js";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  result.textContent = "File prepared. Follow the publishing steps below.";
+};
+</script></main></body></html>
