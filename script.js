@@ -3,12 +3,51 @@
 if (serviceForm) {
   const message = document.querySelector("#form-message");
 
+  const endpoint = serviceForm.dataset.bookingUrl;
+  const submit = serviceForm.querySelector(".submit-button");
+  let lastDetails, requestNumber;
+  if (endpoint) {
+    document.querySelector("#booking-notice").textContent =
+      "Submitting records your request in CK Technology’s Google Sheet even if you don’t send the WhatsApp message.";
+  }
+
+  async function saveBooking(booking) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 18000);
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST", body: JSON.stringify(booking), credentials: "omit",
+        keepalive: true, signal: controller.signal, referrerPolicy: "no-referrer"
+      });
+      if (!response.ok || (await response.json()).ok !== true) throw new Error();
+      return "Request recorded. Tap Send in WhatsApp to message our team.";
+    } catch {
+      return "We couldn’t confirm the online record. Please tap Send in WhatsApp or call 74399 18406.";
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
   serviceForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!serviceForm.reportValidity()) return;
 
-    const requestNumber = `CK-${Math.floor(100000 + Math.random() * 900000)}`;
+    if (submit.disabled) return;
     const formData = new FormData(serviceForm);
+    for (const key of ["name", "address"]) {
+      if (!formData.get(key).trim()) {
+        serviceForm.elements[key].value = "";
+        serviceForm.reportValidity();
+        return;
+      }
+    }
+    const details = Object.fromEntries(formData);
+    const snapshot = JSON.stringify(details);
+    if (snapshot !== lastDetails) {
+      const bytes = crypto.getRandomValues(new Uint8Array(8));
+      requestNumber = "CK-" + Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+      lastDetails = snapshot;
+    }
     const whatsappText = [
       `TV service request ${requestNumber}`,
       `Name: ${formData.get("name")}`,
@@ -18,19 +57,25 @@ if (serviceForm) {
       `TV size: ${formData.get("size")}`,
       `Brand: ${formData.get("brand")}`,
     ].join("\n");
-    const title = document.createElement("strong");
-    title.textContent = `Request ready — ${requestNumber}`;
-    const instructions = document.createElement("p");
-    instructions.textContent = "Send your request to us on WhatsApp below. Our team can then follow up with details of the technician visiting you.";
-    const shareLink = document.createElement("a");
-    shareLink.className = "button button-primary";
-    shareLink.href = `https://wa.me/917439918406?text=${encodeURIComponent(whatsappText)}`;
-    shareLink.target = "_blank";
-    shareLink.rel = "noopener noreferrer";
-    shareLink.textContent = "Send request on WhatsApp";
-    message.replaceChildren(title, instructions, shareLink);
+    const id = requestNumber;
+    submit.disabled = true;
     message.hidden = false;
-    message.scrollIntoView({block:"nearest"});
+    message.textContent = id + (endpoint ? " · Recording request…" : " · Tap Send in WhatsApp to complete your request.");
+    const result = endpoint ? saveBooking({id, ...details}) : new Promise(resolve => setTimeout(resolve, 1200));
+    result.then(status => {
+      submit.disabled = false;
+      if (status && !message.hidden) message.textContent = id + " · " + status;
+    });
+
+    // Open WhatsApp during the tap, without waiting for the spreadsheet network request.
+    const url = "https://wa.me/917439918406?text=" + encodeURIComponent(whatsappText);
+    const tab = window.open("about:blank", "_blank");
+    if (tab) {
+      tab.opener = null;
+      tab.location.replace(url);
+    } else {
+      window.location.assign(url);
+    }
   });
 }
 
@@ -178,6 +223,8 @@ if (playback) {
   playback.hidden = false;
   updatePlayback();
 }
+
+
 
 
 

@@ -154,3 +154,5 @@ summary:after{
   .nav-wrap{gap:6px}
 }
 
+.submit-button:disabled{opacity:.72;cursor:wait}
+#booking-notice{color:#394a66}
