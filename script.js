@@ -267,14 +267,14 @@ if (feeBand) {
   const toggle = feeBand.querySelector(".fee-toggle");
   const original = track.firstElementChild;
   // Two identical sets keep the loop seamless on wide screens.
-  for (let i = 1; i < 12; i++) {
+  for (let i = 1; i < 4; i++) {
     const copy = original.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
     track.append(copy);
   }
   toggle.addEventListener("click", () => {
     const paused = feeBand.classList.toggle("paused");
-    toggle.setAttribute("aria-label", bengali ? (paused ? "ফি ব্যানার চালান" : "ফি ব্যানার থামান") : paused ? "Play price banner" : "Pause price banner");
+    toggle.setAttribute("aria-label", bengali ? (paused ? "ব্যানার চালান" : "ব্যানার থামান") : paused ? "Play service banner" : "Pause service banner");
   });
   toggle.hidden = false;
   feeBand.classList.add("ready");

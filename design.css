@@ -247,3 +247,42 @@ html[lang=bn] .button{white-space:normal}
 @media(max-width:360px){
   .nav-wrap .brand-mark{display:none}
 }
+
+.form-card .provider-note{font-size:12px;line-height:1.5;color:#53617a;margin:8px 0}
+
+/* About the workshop */
+.about-pair,.about-repairs,.about-why .container>div{display:grid;gap:24px}
+.about-pair{grid-template-columns:1.2fr 1fr;align-items:center;gap:6%}
+.about-page h1{font-size:clamp(34px,4.2vw,60px)}
+.about-page h1 span{display:block}
+.about-page .page-hero p{max-width:545px}
+.about-journey{border:1px solid #ffffff30;border-radius:24px;background:#102142;padding:32px}
+.about-journey h2,.about-visit h2{font-size:28px;margin-top:0}
+.about-journey ol{list-style:none;margin:24px 0 0;padding:0}
+.about-journey li{position:relative;padding-left:24px}
+.about-journey li:first-child{padding-bottom:22px}
+.about-journey li:first-child:before{content:"";position:absolute;left:5px;top:12px;height:100%;border-left:1px solid #65baff80}
+.about-journey li:after{content:"";position:absolute;top:8px;left:0;width:11px;height:11px;background:#65baff;border-radius:50%}
+.about-journey strong{color:#8aceff}
+.about-page .about-journey p{font-size:16px;margin:6px 0 0}
+.about-lead{max-width:740px;font-size:18px}
+.about-repairs{grid-template-columns:1fr 1fr;margin-top:32px;gap:16px}
+.about-repairs article,.about-visit{border:1px solid #dce4f1;padding:26px;border-radius:18px}
+.about-repairs article:first-child{grid-row:span 3;background:linear-gradient(145deg,#eef5ff,white)}
+.about-page h3{font-size:22px;margin-top:0}
+.about-repairs ul{padding-left:20px;color:#40516b}
+.about-repairs li{margin:14px 0}
+.about-repairs li::marker{color:#1959cf}
+.about-repairs a,.about-visit a{color:#164acb;font-weight:600}
+.about-page article p:last-child{margin-bottom:0}
+.about-why{background:#f3f7fd}
+.about-why .container>div{grid-template-columns:repeat(3,1fr);margin-top:32px}
+.about-why article{border-top:2px solid #abc8ff;padding-top:20px}
+.about-visit address{font-style:normal}
+.about-visit a{display:block;overflow-wrap:anywhere;padding:8px 0}
+@media(max-width:850px){
+  .about-pair,.about-repairs,.about-why .container>div{grid-template-columns:100%;gap:22px}
+  .about-journey,.about-repairs article,.about-visit{padding:20px}
+  .about-page h2{font-size:26px}
+  .about-page .eyebrow{letter-spacing:1px}
+}
