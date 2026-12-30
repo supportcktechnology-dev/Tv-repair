@@ -199,3 +199,7 @@ html{scroll-behavior:smooth}
 .service-terms li{margin:12px 0}
 .service-terms li::marker{color:#194fe5}
 .service-terms strong{color:#101c36}
+
+.guide-link{display:inline-block;color:#174ede;font-weight:600;padding:10px 0}
+.guide-action{width:fit-content;max-width:100%}
+.help .faq-item a{text-decoration:underline;text-underline-offset:3px}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tv-repair.support-cktechnology.workers.dev/sitemap.xml
