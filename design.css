@@ -193,8 +193,8 @@ summary:after{
 .region-body li::marker{color:#1959cf;font-weight:700}
 .repair-stages{grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
 .repair-stages article{padding:16px}
-.symptoms dt{font-weight:700}
-.symptoms dd{margin:6px 0 18px;color:#53617a}
+.faults dt{font-weight:700}
+.faults dd{margin:6px 0 18px;color:#53617a}
 .region-note{margin:24px 0}
 @media(max-width:1050px){.repair-stages{grid-template-columns:1fr}}
 @media(max-width:850px){

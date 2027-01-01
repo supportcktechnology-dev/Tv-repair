@@ -16,7 +16,7 @@ if (serviceForm) {
     ["picture", "Screen & picture"],
     ["power", "Power issues"],
     ["sound", "Sound issues"],
-    ["apps", "Wi-Fi & apps"]
+    ["other", "Buttons and sockets"]
   ]);
   const selectedIssue = issues.get(new URLSearchParams(location.search).get("issue"));
   if (selectedIssue) serviceForm.elements.issue.value = selectedIssue;
@@ -52,7 +52,7 @@ if (serviceForm) {
       if (!response.ok || (await response.json()).ok !== true) throw new Error();
       return (bengali ? "অনুরোধ নথিভুক্ত হয়েছে। হোয়াটসঅ্যাপে বার্তা পাঠান।" : "Request recorded. Tap Send in WhatsApp to message our team.");
     } catch {
-      return (bengali ? "অনুরোধ নথিভুক্ত হয়েছে কি না নিশ্চিত করা যায়নি। হোয়াটসঅ্যাপে বার্তা পাঠান বা 74399 18406 নম্বরে ফোন করুন।" : "We couldn’t confirm the online record. Please tap Send in WhatsApp or call 74399 18406.");
+      return (bengali ? "অনুরোধ নথিভুক্ত হয়েছে কি না নিশ্চিত করা যায়নি। হোয়াটসঅ্যাপে বার্তা পাঠান বা 74399 18406 নম্বরে ফোন করুন।" : "We couldn’t confirm that your request was saved. Please tap Send in WhatsApp or call 74399 18406.");
     } finally {
       clearTimeout(timeout);
     }

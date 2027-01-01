@@ -1,4 +1,4 @@
-﻿# CK Technology · Google Business Profile updates
+# CK Technology · Google Business Profile updates
 
 The public listing already points to the Cloudflare site. Apply these changes from the Google account that owns or manages [the CK Technology listing](https://www.google.com/maps?cid=9311684725409707241). In Google Search, open [your business profile](https://business.google.com/) and choose **Edit profile**.
 
@@ -10,22 +10,22 @@ The public listing already points to the Cloudflare site. Apply these changes fr
 - **Website** — https://tv-repair.support-cktechnology.workers.dev/
 - **Booking link** — https://tv-repair.support-cktechnology.workers.dev/#request if the booking link option is available.
 - **Primary category** — Television repair service.
-- **Name** — Match the name used on your storefront and invoices. Use CK Technology if that is the name customers see there.
-- **Address** — Confirm the map pin and unit details before editing. Maps lists 1 Chandni Chowk Street, Block B, 2nd floor. The website lists S-26, Block B, 2nd floor, Chandni Chowk Street, Bowbazar, Kolkata 700072. Verify whether both numbers belong in the same address.
+- **Name** — CK Technology
+- **Address** — Block B, 2nd-floor, 1, Chandni Chowk St, Chandni Chawk, Bowbazar, Kolkata, West Bengal 700072
 
 ## Business description to paste
 
-CK Technology is a TV repair service based in Bowbazar, Kolkata. We offer home visits and workshop repairs for televisions with picture, sound, power and smart TV connectivity problems. Our team serves Kolkata, its northern suburbs and parts of Howrah and Hooghly. We explain the estimated cost before major repairs or part replacements and ask for your approval. The invoice lists the work performed and the applicable service warranty.
+CK Technology is a TV repair service based in Bowbazar, Kolkata. We offer home visits and workshop repairs for televisions with picture, sound, power and other hardware faults. Our team serves Kolkata, its northern suburbs and parts of Howrah and Hooghly. We explain the estimated cost before major repairs or part replacements and ask for your approval. The invoice lists the work performed and the applicable service warranty.
 
 ## Services to add
 
 | Service | Description |
 |---|---|
-| TV home visit and inspection | A technician inspects the television at your address. Visits and inspections start at ₹299. Repair costs depend on the diagnosis. |
+| TV home visit and inspection | A technician inspects the television at your address. Visits and inspections start at ₹299. Repair costs depend on the work needed. |
 | TV screen and picture repair | Inspection of dark screens, lines, flickering and missing pictures. |
 | TV power and restart repair | Help with TVs that do not turn on, repeatedly restart or stop at the logo. |
-| TV sound repair | Diagnosis of missing audio, distortion and intermittent sound. |
-| Smart TV connectivity | Help with Wi-Fi connections, streaming errors and unresponsive apps. |
+| TV sound repair | Checks for missing audio, distortion and intermittent sound. |
+| TV hardware repair | In-person checks for loose sockets and faulty TV buttons. |
 
 ## Service areas and photos
 
